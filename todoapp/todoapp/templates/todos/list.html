@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<body>
+    <h1>Todo app</h1>
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Log out</button>
+    </form>
+    <form method="post" action="{% url 'todo_list' user_id=request.user.id %}">
+        <input type="text" name="title">
+        <input type="hidden" name="user_id" value="{{ request.user.id }}">
+        {% csrf_token %}
+        <button type="submit">Add</button>
+    </form>
+    {% if error %}
+        {{ error }}
+    {% endif %}
+    <ul>
+        {% for todo in todos %}
+            <li>
+                {{ todo.title }}
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

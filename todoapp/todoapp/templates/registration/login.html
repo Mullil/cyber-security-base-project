@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<body>
+    <h1>Log in</h1>
+    <form method="post" action="/login/">
+        {% csrf_token %}
+        <label>Username <input type="text" name="username"></label>
+        <label>Password <input type="password" name="password"></label>
+        <button type="submit">Log in</button>
+    </form>
+    <h1>Register</h1>
+    {{ error }}
+    <form method="post" action="/register/">
+        {% csrf_token %}
+        <label>Username <input type="text" name="username"></label>
+        <label>Password <input type="password" name="password"></label>
+        <button type="submit">Register</button>
+    </form>
+</body>
+</html>
